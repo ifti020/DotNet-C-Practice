@@ -1,5 +1,6 @@
 ﻿using Enquiery.api.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Enquiery.api.Controllers
@@ -28,6 +29,27 @@ namespace Enquiery.api.Controllers
             _context.Services.Add(obj);
             _context.SaveChanges();
             return Created("Services Created Successfuly!", obj);
+        }
+
+        [HttpPut]
+        public IActionResult UpdateService(int serviceId, Services obj)
+        {
+            var oldServiceData = _context.Services.SingleOrDefault(x => x.ServiceId == serviceId);
+            if(oldServiceData != null)
+            {
+                oldServiceData.ServiceName = obj.ServiceName;
+                oldServiceData.IsActive = obj.IsActive;
+                _context.SaveChanges();
+                return Ok("Service Update Success");
+            }
+
+            else
+            {
+                return NotFound("Service Not Found with id " + serviceId);
+                    
+            }
+          
+
         }
     }
 }
