@@ -21,5 +21,13 @@ namespace Enquiery.api.Controllers
             var services = _context.Services.ToList();
             return services;
         }
+
+        [HttpPost]
+        public IActionResult AddNewService(Services obj)
+        {
+            _context.Services.Add(obj);
+            _context.SaveChanges();
+            return Created("Services Created Successfuly!", obj);
+        }
     }
 }
